@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>糖尿病藥理測驗</title>
+
+<style>
+
+body{
+font-family:Arial;
+max-width:900px;
+margin:auto;
+line-height:1.6;
+padding:20px;
+}
+
+.question{
+border:1px solid #ddd;
+padding:12px;
+margin-bottom:15px;
+border-radius:8px;
+}
+
+.correct{color:green;}
+.wrong{color:red;}
+
+button{
+font-size:18px;
+padding:10px 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>糖尿病藥理測驗（24題）</h2>
+
+<form id="quiz"></form>
+
+<button onclick="check()">交卷</button>
+
+<h2 id="score"></h2>
+<div id="result"></div>
+
+<script>
+
+const questions=[
+
+{
+q:"Regular insulin是屬於？",
+options:["速效","短效","中效","長效"],
+answer:2,
+exp:"Regular insulin 為短效胰島素。"
+},
+
+{
+q:"NPH insulin是屬於？",
+options:["速效","短效","中效","長效"],
+answer:3,
+exp:"NPH 為中效胰島素。"
+},
+
+{
+q:"Insulin glargine是屬於？",
+options:["速效","短效","中效","長效"],
+answer:4,
+exp:"Glargine 為長效基礎胰島素。"
+},
+
+{
+q:"HbA1c超過多少%為糖尿病？",
+options:["4","6.5","7","10"],
+answer:2,
+exp:"HbA1c ≥6.5% 為診斷標準。"
+},
+
+{
+q:"DPP-4可逆抑制劑為？",
+options:["Dapagliflorin","Metformin","Sitagliptin","Pioglitazone"],
+answer:3,
+exp:"Sitagliptin 為DPP-4抑制劑。"
+},
+
+{
+q:"SGLT2抑制劑為？",
+options:["Dapagliflorin","Metformin","Sitagliptin","Pioglitazone"],
+answer:1,
+exp:"Dapagliflozin 為SGLT2抑制劑。"
+},
+
+{
+q:"GLP-1類似物為？",
+options:["Dapagliflorin","Miglitol","Sitagliptin","Exenatide"],
+answer:4,
+exp:"Exenatide 為GLP-1 receptor agonist。"
+},
+
+{
+q:"SGLT2主要作用位置？",
+options:["腎絲球","近端腎小管","亨利氏環","遠端腎小管"],
+answer:2,
+exp:"SGLT2 位於近端腎小管。"
+},
+
+{
+q:"Insulin receptor屬於？",
+options:["Trp kinase","G蛋白偶合型","Tyr kinase","基因偶合型"],
+answer:3,
+exp:"Insulin receptor 為 Tyrosine kinase receptor。"
+},
+
+{
+q:"第一型糖尿病治療？",
+options:["Insulin","Metformin","Glitazone","以上皆可"],
+answer:1,
+exp:"第一型糖尿病需補充胰島素。"
+},
+
+{
+q:"胰島素藥理作用？",
+options:["抑制脂肪合成","促進肝醣水解","抑制生糖作用","抑制葡萄糖進入細胞"],
+answer:3,
+exp:"Insulin 抑制 gluconeogenesis。"
+},
+
+{
+q:"分泌Glucagon的是？",
+options:["α cell","β cell","δ cell"],
+answer:1,
+exp:"α cell 分泌 glucagon。"
+},
+
+{
+q:"δ cell分泌？",
+options:["Glucagon","Insulin","Somatostatin"],
+answer:3,
+exp:"δ cell 分泌 somatostatin。"
+},
+
+{
+q:"Insulin aspart是？",
+options:["速效","短效","中效","長效","超長效"],
+answer:1,
+exp:"Aspart 為速效胰島素。"
+},
+
+{
+q:"GLP-1不正確敘述？",
+options:["大腸分泌","抑制食慾","抑制胃排空","促β cell分泌胰島素"],
+answer:1,
+exp:"GLP-1由小腸L cell分泌。"
+},
+
+{
+q:"酮體不包含？",
+options:["α羥基丁酸","丙酮","乙醯醋酸"],
+answer:1,
+exp:"酮體為 acetoacetate、acetone、β-hydroxybutyrate。"
+},
+
+{
+q:"α-glucosidase抑制劑？",
+options:["Metformin","Gliclazide","Miglitol","Sitagliptin"],
+answer:3,
+exp:"Miglitol 抑制小腸 α-glucosidase。"
+},
+
+{
+q:"不刺激β cell分泌胰島素？",
+options:["Metformin","Glyburide","Repaglinide","Gliclazide"],
+answer:1,
+exp:"Metformin 不刺激 insulin 分泌。"
+},
+
+{
+q:"Insulin本質？",
+options:["醣類","小蛋白","脂質"],
+answer:2,
+exp:"Insulin 為 peptide hormone。"
+},
+
+{
+q:"排糖藥？",
+options:["SGLT2抑制劑","DPP-4抑制劑","Metformin","GLP-1類似物"],
+answer:1,
+exp:"SGLT2抑制劑增加尿糖排出。"
+},
+
+{
+q:"第二型糖尿病治療？",
+options:["Insulin","Metformin","Acarbose","以上皆可"],
+answer:4,
+exp:"第二型可使用多種降血糖藥。"
+},
+
+{
+q:"腎功能不全易乳酸中毒？",
+options:["Acarbose","Metformin","Glimepizide","Gliclazide"],
+answer:2,
+exp:"Metformin 在腎功能差時可能造成乳酸中毒。"
+},
+
+{
+q:"Rosiglitazone副作用？",
+options:["水腫","稀釋性貧血","女性骨鬆風險增加","以上皆是"],
+answer:4,
+exp:"TZD類藥物常見副作用。"
+},
+
+{
+q:"俗稱瘦瘦針？",
+options:["SGLT2抑制劑","DPP-4抑制劑","Metformin","GLP-1類似物"],
+answer:4,
+exp:"GLP-1 agonist 可減重。"
+}
+
+]
+
+const quiz=document.getElementById("quiz")
+
+questions.forEach((item,i)=>{
+
+let html=`<div class="question">
+${i+1}. ${item.q}<br>`
+
+item.options.forEach((opt,j)=>{
+
+html+=`<label>
+<input type="radio" name="q${i}" value="${j+1}">
+${opt}
+</label><br>`
+
+})
+
+html+=`</div>`
+
+quiz.innerHTML+=html
+
+})
+
+function check(){
+
+let score=0
+let text=""
+
+questions.forEach((item,i)=>{
+
+let choose=document.querySelector(`input[name=q${i}]:checked`)
+
+if(!choose)return
+
+if(parseInt(choose.value)===item.answer){
+score++
+text+=`<p class=\"correct\">第${i+1}題 ✔ ${item.exp}</p>`
+}else{
+text+=`<p class=\"wrong\">第${i+1}題 ✘ 正解：${item.answer} — ${item.exp}</p>`
+}
+
+})
+
+document.getElementById("score").innerHTML="總分："+score+" / 24"
+document.getElementById("result").innerHTML=text
+
+}
+
+</script>
+
+</body>
+</html>
